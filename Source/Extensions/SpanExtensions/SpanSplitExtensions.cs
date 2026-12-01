@@ -30,6 +30,7 @@ public static class SpanSplitExtensions
 		/// parts separated by the specified <paramref name="separator"/> sequence of type <typeparamref name="T"/>.
 		/// </summary>
 		/// <param name="separator">The separator sequence to be used to split the span.</param>
+		/// <remarks>An empty separator yields the entire input span as a single part, including when the input is empty.</remarks>
 		/// <returns>The <see cref="SpanSplit{T}"/> that allows enumeration of the split.</returns>
 		public SpanSplit<T> SplitAsSpans(ReadOnlySpan<T> separator)
 		{

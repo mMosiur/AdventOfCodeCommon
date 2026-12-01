@@ -88,6 +88,13 @@ public readonly ref struct SpanSplit<T> where T : IEquatable<T>
 		public bool MoveNext()
 		{
 			if (_finished) return false;
+			if (_useSeparatorSpan && _separatorSpan.IsEmpty)
+			{
+				_current = _rest;
+				_rest = default;
+				_finished = true;
+				return true;
+			}
 			int sepIndex = _useSeparatorSpan ? _rest.IndexOf(_separatorSpan) : _rest.IndexOf(_separator);
 			if (sepIndex == -1)
 			{

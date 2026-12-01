@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace AdventOfCode.Common.Numerics;
 
-public sealed partial class MultiInterval<T>
+public partial class MultiInterval<T>
 {
 	/// <summary>
 	/// Adds the specified interval to this MultiInterval, merging it with any overlapping or touching intervals.

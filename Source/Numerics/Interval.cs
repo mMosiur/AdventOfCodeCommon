@@ -270,10 +270,12 @@ public readonly partial struct Interval<T>
 	public IEnumerator<T> GetEnumerator()
 	{
 		if (IsEmpty) yield break;
-		for (T i = Start; i <= End; i++)
+		for (T i = Start; i < End; i++)
 		{
 			yield return i;
 		}
+
+		yield return End;
 	}
 
 	/// <inheritdoc/>

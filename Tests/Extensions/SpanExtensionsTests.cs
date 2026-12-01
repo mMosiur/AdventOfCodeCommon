@@ -38,4 +38,34 @@ public class SpanSplitExtensionsTests
 		Assert.Equal(expectedParts.Length, index); // Ensure all parts were iterated
 	}
 
+	[Fact]
+	public void SplitWithEmptySpanSeparator_YieldsSourceOnceAndCanBeReset()
+	{
+		ReadOnlySpan<char> input = "a--b--c";
+		ReadOnlySpan<char> separator = "";
+		SpanSplit<char> split = input.SplitAsSpans(separator);
+		SpanSplit<char>.Enumerator enumerator = split.GetEnumerator();
+
+		Assert.True(enumerator.MoveNext());
+		Assert.Equal(input.ToString(), enumerator.Current.ToString());
+		Assert.False(enumerator.MoveNext());
+
+		enumerator.Reset();
+
+		Assert.True(enumerator.MoveNext());
+		Assert.Equal(input.ToString(), enumerator.Current.ToString());
+		Assert.False(enumerator.MoveNext());
+	}
+
+	[Fact]
+	public void SplitEmptyInputWithEmptySpanSeparator_YieldsOneEmptyPart()
+	{
+		ReadOnlySpan<char> input = "";
+		ReadOnlySpan<char> separator = "";
+		SpanSplit<char>.Enumerator enumerator = input.SplitAsSpans(separator).GetEnumerator();
+
+		Assert.True(enumerator.MoveNext());
+		Assert.Equal(string.Empty, enumerator.Current.ToString());
+		Assert.False(enumerator.MoveNext());
+	}
 }

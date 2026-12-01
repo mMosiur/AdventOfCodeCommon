@@ -11,7 +11,7 @@ namespace AdventOfCode.Common.Numerics;
 /// Represents a set of intervals in their most reduced form, where no two are overlapping or creating a continuous range.
 /// </summary>
 /// <typeparam name="T">The type of the interval endpoints.</typeparam>
-public sealed partial class MultiInterval<T>
+public partial class MultiInterval<T>
 	: IReadOnlyCollection<Interval<T>>, ICloneable
 	where T : unmanaged, IBinaryInteger<T>
 {

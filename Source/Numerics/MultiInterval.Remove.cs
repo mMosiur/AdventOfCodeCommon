@@ -1,6 +1,6 @@
 namespace AdventOfCode.Common.Numerics;
 
-public sealed partial class MultiInterval<T>
+public partial class MultiInterval<T>
 {
 	/// <summary>
 	/// Removes a specified interval of values from this MultiInterval.

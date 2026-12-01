@@ -16,12 +16,12 @@ namespace AdventOfCode.Common;
 /// </remarks>
 public abstract class AdventOfCodeException : Exception
 {
-	/// <inheritdoc />
-	public AdventOfCodeException() { }
+    /// <inheritdoc />
+    public AdventOfCodeException() { }
 
-	/// <inheritdoc />
-	public AdventOfCodeException(string message) : base(message) { }
+    /// <inheritdoc />
+    public AdventOfCodeException(string message) : base(message) { }
 
-	/// <inheritdoc />
-	public AdventOfCodeException(string message, Exception innerException) : base(message, innerException) { }
+    /// <inheritdoc />
+    public AdventOfCodeException(string message, Exception innerException) : base(message, innerException) { }
 }

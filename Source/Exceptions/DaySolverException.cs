@@ -7,12 +7,12 @@ namespace AdventOfCode.Common;
 /// </summary>
 public class DaySolverException : AdventOfCodeException
 {
-	/// <inheritdoc />
-	public DaySolverException() { }
+    /// <inheritdoc />
+    public DaySolverException() { }
 
-	/// <inheritdoc />
-	public DaySolverException(string message) : base(message) { }
+    /// <inheritdoc />
+    public DaySolverException(string message) : base(message) { }
 
-	/// <inheritdoc />
-	public DaySolverException(string message, Exception innerException) : base(message, innerException) { }
+    /// <inheritdoc />
+    public DaySolverException(string message, Exception innerException) : base(message, innerException) { }
 }
